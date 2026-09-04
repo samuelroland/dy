@@ -9,7 +9,7 @@ use dy::{
 use serde::Serialize;
 
 /// This describes the automation of an action that would normally be done manually in the terminal
-#[derive(Serialize, Debug, PartialEq)]
+#[derive(Serialize, Debug, PartialEq, Clone)]
 pub enum TermAction {
     /// Make sure there is the given string in the program stdout. It doesn't need to be exact.
     /// This string is trimed itself to avoid any missing invisible space causing check failure
@@ -19,7 +19,7 @@ pub enum TermAction {
     Type(String),
 }
 
-#[derive(Serialize, Default, Debug, PartialEq)]
+#[derive(Serialize, Default, Debug, PartialEq, Clone)]
 pub struct Check {
     pub name: String,
     /// The argument to pass to exo program when executing it
@@ -30,7 +30,7 @@ pub struct Check {
     pub sequence: Vec<TermAction>,
 }
 
-#[derive(Serialize, Default, Debug, PartialEq)]
+#[derive(Serialize, Default, Debug, PartialEq, Clone)]
 pub struct DYExo {
     pub name: String,
     pub instruction: String,
