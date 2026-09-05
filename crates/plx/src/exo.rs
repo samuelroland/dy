@@ -6,10 +6,11 @@ use dy::{
     range_on_line_part,
     spec::{DYSpec, KeySpec, ValidDYSpec, ValueType},
 };
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+use specta_macros::Type;
 
 /// This describes the automation of an action that would normally be done manually in the terminal
-#[derive(Serialize, Debug, PartialEq, Clone)]
+#[derive(Serialize, Deserialize, Debug, Eq, PartialEq, Clone, Type)]
 pub enum TermAction {
     /// Make sure there is the given string in the program stdout. It doesn't need to be exact.
     /// This string is trimed itself to avoid any missing invisible space causing check failure
@@ -19,7 +20,7 @@ pub enum TermAction {
     Type(String),
 }
 
-#[derive(Serialize, Default, Debug, PartialEq, Clone)]
+#[derive(Serialize, Deserialize, Debug, Eq, PartialEq, Clone, Type)]
 pub struct Check {
     pub name: String,
     /// The argument to pass to exo program when executing it
@@ -104,7 +105,9 @@ impl<'a> FromDYBlock<'a> for DYExo {
             if id == CHECK_KEYSPEC.id {
                 let mut check = Check {
                     name: exo_subblock.get_joined_text(),
-                    ..Default::default()
+                    args: vec![],
+                    exit: None,
+                    sequence: vec![],
                 };
                 for check_subblock in exo_subblock.subblocks.iter() {
                     let check_subblock_id = check_subblock.key.id;
