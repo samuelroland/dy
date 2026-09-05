@@ -1,4 +1,4 @@
-use lsp_types::Range;
+use crate::Range;
 use serde::{Deserialize, Serialize};
 use serde_with::SerializeDisplay;
 

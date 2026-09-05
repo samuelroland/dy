@@ -3,13 +3,15 @@ use std::fmt::Display;
 use colored::Colorize;
 use error::ParseError;
 use lexer::tokenize_into_lines;
-use lsp_types::{Position, Range};
 use parser::{Block, build_blocks_tree};
 use serde::Serialize;
 use spec::ValidDYSpec;
 
+use crate::location::{Position, Range};
+
 pub mod error;
 pub mod lexer;
+pub mod location;
 pub mod parser;
 pub mod spec;
 
