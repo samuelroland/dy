@@ -7,5 +7,5 @@ license-file = "LICENSE"
 thiserror = "2.0.12"
 
 [workspace]
-members = ["crates/dy", "crates/plx"]
+members = ["crates/dy", "crates/delibay"]
 resolver = "2"
