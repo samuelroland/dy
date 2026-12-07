@@ -37,4 +37,25 @@ impl Range {
     pub fn new(start: Position, end: Position) -> Range {
         Range { start, end }
     }
+    pub fn exclude_prefix(&self, key: &str) -> Self {
+        Self {
+            start: Position {
+                line: self.start.line,
+                // Skip the key in the error range
+                character: self.start.character + key.len() as u32 + 1,
+            },
+            end: self.end,
+        }
+    }
+    pub fn empty_range_after_prefix(&self, key: &str) -> Self {
+        let pos = Position {
+            line: self.start.line,
+            // Skip the key in the error range
+            character: self.start.character + key.len() as u32,
+        };
+        Self {
+            start: pos,
+            end: pos,
+        }
+    }
 }

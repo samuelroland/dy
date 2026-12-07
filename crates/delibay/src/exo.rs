@@ -135,13 +135,7 @@ impl<'a> FromDYBlock<'a> for DYExo {
                             Ok(code) => check.exit = Some(code),
                             Err(_) => {
                                 errors.push(ParseError {
-                                    range: range_on_line_part(
-                                        check_subblock.range.start.line,
-                                        check_subblock.range.start.character
-                                            + check_subblock_id.len() as u32
-                                            + 1,
-                                        check_subblock.range.end.character,
-                                    ),
+                                    range: check_subblock.range.exclude_prefix(check_subblock_id),
                                     error: ParseErrorType::ValidationError(
                                         ERROR_CANNOT_PARSE_EXIT_CODE.to_string(),
                                     ),

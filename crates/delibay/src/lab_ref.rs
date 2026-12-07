@@ -17,7 +17,7 @@ pub struct DYLabRef {
 }
 const DEADLINE_KEYSPEC: &KeySpec = &KeySpec {
     id: "deadline",
-    desc: "The date of the last day to submit this lab, in local time and format YYYY-MM-DD.",
+    desc: "The date of the last day to submit this lab, in local time and format YYYY-MM-DD (assuming 23:59) or YYYY-MM-DD HH:MM.",
     subkeys: &[],
     vt: ValueType::SingleLine,
     once: true,
@@ -38,20 +38,12 @@ impl<'a> FromDYBlock<'a> for DYLabRef {
         let mut errors = Vec::new();
         let mut lab_ref = Self::default();
 
-        lab_ref.folder = block
-            .text
-            .first()
-            .map(ToString::to_string)
-            .unwrap_or_default();
+        lab_ref.folder = block.get_joined_text();
 
         for subblock in block.subblocks.iter() {
             let id = subblock.key.id;
             if id == DEADLINE_KEYSPEC.id {
-                let raw_date = subblock
-                    .text
-                    .first()
-                    .map(ToString::to_string)
-                    .unwrap_or_default();
+                let raw_date = subblock.get_joined_text();
 
                 match parse_date(&raw_date) {
                     Ok(date) => {
@@ -93,7 +85,7 @@ const DATE_FORMAT_SHORT: &str = "%Y-%m-%d";
 pub fn parse_date(raw_date: &str) -> Result<NaiveDateTime, String> {
     let raw_date = raw_date.trim();
     // We have to separate parsing when time is also provided.
-    // Otherwise the ParseResult give us "not long enough" and doesn't seem to have a way to setup default 23:59 before parsing.
+    // Otherwise, the ParseResult give us "not long enough" and doesn't seem to have a way to set up default 23:59 before parsing.
     if raw_date.contains(" ") {
         NaiveDateTime::parse_from_str(&raw_date, DATE_FORMAT_FULL)
             .map_err(|e| format!("Failed to parse date with time: {e}. Expected either format: {DATE_FORMAT_SHORT} or {DATE_FORMAT_FULL}"))
@@ -125,7 +117,7 @@ mod tests {
 
     use crate::{
         LABS_FILE,
-        lab::{DYLabRef, parse_date, parse_labs},
+        lab_ref::{DYLabRef, parse_date, parse_labs},
     };
 
     use pretty_assertions::assert_eq;
@@ -163,7 +155,7 @@ mod tests {
     }
 
     #[test]
-    fn test_can_parse_simple_skills() {
+    fn test_can_parse_simple_labs() {
         let text = "
 // List of labs with deadlines
 lab lab1-fictive
