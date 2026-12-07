@@ -1,5 +1,6 @@
 pub mod course;
 pub mod exo;
+pub mod lab;
 pub mod lab_ref;
 pub mod skill;
 
