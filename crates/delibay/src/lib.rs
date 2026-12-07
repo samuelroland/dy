@@ -1,5 +1,6 @@
 pub mod course;
 pub mod exo;
+pub mod lab_ref;
 pub mod skill;
 
 pub use dy;
@@ -12,3 +13,5 @@ pub use skill::parse_skills;
 pub const COURSE_FILE: &str = "course.dy";
 pub const SKILLS_FILE: &str = "skills.dy";
 pub const EXO_FILE: &str = "exo.dy";
+pub const LABS_FILE: &str = "labs.dy";
+pub const LAB_FILE: &str = "lab.dy";
