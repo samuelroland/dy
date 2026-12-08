@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use chrono::{NaiveDate, NaiveDateTime, Timelike};
 use dy::{
     FromDYBlock, ParseResult,
@@ -9,9 +11,10 @@ use dy::{
 };
 use serde::Serialize;
 
-#[derive(Serialize, Default, Debug, PartialEq)]
+#[derive(Serialize, Default, Debug, Eq, PartialEq, Clone)]
+#[typeshare::typeshare]
 pub struct DYLabRef {
-    pub folder: String,
+    pub folder_path: PathBuf,
     /// The string is a valid date
     pub deadline: Option<chrono::NaiveDateTime>,
 }
@@ -38,7 +41,7 @@ impl<'a> FromDYBlock<'a> for DYLabRef {
         let mut errors = Vec::new();
         let mut lab_ref = Self::default();
 
-        lab_ref.folder = block.get_joined_text();
+        lab_ref.folder_path = block.get_joined_text().into();
 
         for subblock in block.subblocks.iter() {
             let id = subblock.key.id;
@@ -174,11 +177,11 @@ deadline 2027-02-12 17:00
                 some_file_content: None,
                 items: vec![
                     DYLabRef {
-                        folder: "lab1-fictive".into(),
+                        folder_path: "lab1-fictive".into(),
                         deadline: None,
                     },
                     DYLabRef {
-                        folder: "lab2-fictive".into(),
+                        folder_path: "lab2-fictive".into(),
                         deadline: Some(
                             NaiveDate::from_ymd_opt(2026, 12, 6)
                                 .unwrap()
@@ -187,7 +190,7 @@ deadline 2027-02-12 17:00
                         )
                     },
                     DYLabRef {
-                        folder: "lab3-fictive".into(),
+                        folder_path: "lab3-fictive".into(),
                         deadline: Some(
                             NaiveDate::from_ymd_opt(2026, 12, 9)
                                 .unwrap()
@@ -196,7 +199,7 @@ deadline 2027-02-12 17:00
                         )
                     },
                     DYLabRef {
-                        folder: "subfolder/very/deep/lab4-fictive".into(),
+                        folder_path: "subfolder/very/deep/lab4-fictive".into(),
                         deadline: Some(
                             NaiveDate::from_ymd_opt(2027, 2, 12)
                                 .unwrap()
@@ -238,23 +241,23 @@ deadline 2026-12-09
                 some_file_content: Some(text.to_string()),
                 items: vec![
                     DYLabRef {
-                        folder: "".into(),
+                        folder_path: "".into(),
                         deadline: None,
                     },
                     DYLabRef {
-                        folder: "lab2-fictive".into(),
+                        folder_path: "lab2-fictive".into(),
                         deadline: None,
                     },
                     DYLabRef {
-                        folder: "lab3-fictive".into(),
+                        folder_path: "lab3-fictive".into(),
                         deadline: None,
                     },
                     DYLabRef {
-                        folder: "lab4-fictive".into(),
+                        folder_path: "lab4-fictive".into(),
                         deadline: None,
                     },
                     DYLabRef {
-                        folder: "lab5-fictive".into(),
+                        folder_path: "lab5-fictive".into(),
                         deadline: Some(
                             NaiveDate::from_ymd_opt(2026, 12, 7) // first date parsed
                                 .unwrap()
