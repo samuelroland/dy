@@ -10,23 +10,23 @@ use dy::{
 };
 use serde::Serialize;
 
-#[derive(Serialize, Default, Debug, Eq, PartialEq)]
+#[derive(Serialize, Default, Debug, Eq, PartialEq, Clone)]
 #[typeshare::typeshare]
 pub struct DYLab {
     pub title: String,
     pub steps: Vec<DYStep>,
 }
-#[derive(Serialize, Default, Debug, Eq, PartialEq)]
+#[derive(Serialize, Default, Debug, Eq, PartialEq, Clone)]
 #[typeshare::typeshare]
 pub struct DYStep {
     /// Path to the Markdown file, relative to current file
     pub path: PathBuf,
     pub exos: Vec<DYExoRef>,
 }
-#[derive(Serialize, Default, Debug, Eq, PartialEq)]
+#[derive(Serialize, Default, Debug, Eq, PartialEq, Clone)]
 #[typeshare::typeshare]
 pub struct DYExoRef {
-    /// Path to the Markdown file, relative to current file
+    /// Path to the DY file, relative to current file
     pub path: PathBuf,
 }
 
