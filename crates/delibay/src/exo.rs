@@ -11,16 +11,19 @@ use specta_macros::Type;
 
 /// This describes the automation of an action that would normally be done manually in the terminal
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq, Clone, Type)]
+#[serde(tag = "type", content = "content")]
+#[typeshare::typeshare]
 pub enum TermAction {
     /// Make sure there is the given string in the program stdout. It doesn't need to be exact.
-    /// This string is trimed itself to avoid any missing invisible space causing check failure
+    /// This string is trimmed itself to avoid any missing invisible space causing check failure
     See(String),
     /// Type something in the terminal, by injecting content into stdin at once,
-    /// including an additionnal new line \n at the end
+    /// including an additional newline \n at the end
     Type(String),
 }
 
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq, Clone, Type)]
+#[typeshare::typeshare]
 pub struct Check {
     pub name: String,
     /// The argument to pass to exo program when executing it
